@@ -1,0 +1,204 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+	<title>be1.ru</title>
+</head>
+<body>
+<pre>
+<code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ru&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Свадьба Полины и Виктора&lt;/title&gt;
+
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&amp;family=Montserrat:wght@300;400&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+
+&lt;style&gt;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(180deg,#faf7f2,#f2ebe2);
+    font-family:&#39;Montserrat&#39;,sans-serif;
+    color:#4d4237;
+}
+
+.container{
+    text-align:center;
+    padding:40px 20px;
+    max-width:900px;
+}
+
+.subtitle{
+    letter-spacing:4px;
+    text-transform:uppercase;
+    font-size:14px;
+    color:#a58b6a;
+    margin-bottom:15px;
+}
+
+h1{
+    font-family:&#39;Cormorant Garamond&#39;,serif;
+    font-size:64px;
+    font-weight:600;
+    margin-bottom:10px;
+}
+
+.date{
+    font-size:20px;
+    margin-bottom:40px;
+}
+
+.divider{
+    width:120px;
+    height:1px;
+    background:#c9b08c;
+    margin:25px auto;
+}
+
+.countdown{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.time-box{
+    background:white;
+    min-width:140px;
+    padding:25px 15px;
+    border-radius:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.number{
+    font-size:52px;
+    font-weight:300;
+    color:#8a6d4c;
+}
+
+.label{
+    margin-top:8px;
+    text-transform:uppercase;
+    font-size:12px;
+    letter-spacing:2px;
+    color:#7a7268;
+}
+
+.footer{
+    margin-top:50px;
+    font-size:18px;
+    color:#6b6156;
+}
+
+.rings{
+    font-size:34px;
+    margin-bottom:15px;
+}
+
+@media(max-width:768px){
+
+    h1{
+        font-size:42px;
+    }
+
+    .time-box{
+        min-width:120px;
+    }
+
+    .number{
+        font-size:40px;
+    }
+}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div class=&quot;container&quot;&gt;
+
+&lt;div class=&quot;rings&quot;&gt;💍&lt;/div&gt;
+
+&lt;div class=&quot;subtitle&quot;&gt;Наша свадьба&lt;/div&gt;
+
+&lt;h1&gt;Полина &amp; Виктор&lt;/h1&gt;
+
+&lt;div class=&quot;date&quot;&gt;
+3 февраля 2027 &bull; 15:00
+&lt;/div&gt;
+
+&lt;div class=&quot;divider&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;countdown&quot;&gt;
+
+&lt;div class=&quot;time-box&quot;&gt;
+&lt;div id=&quot;days&quot; class=&quot;number&quot;&gt;0&lt;/div&gt;
+&lt;div class=&quot;label&quot;&gt;Дней&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;time-box&quot;&gt;
+&lt;div id=&quot;hours&quot; class=&quot;number&quot;&gt;0&lt;/div&gt;
+&lt;div class=&quot;label&quot;&gt;Часов&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;time-box&quot;&gt;
+&lt;div id=&quot;minutes&quot; class=&quot;number&quot;&gt;0&lt;/div&gt;
+&lt;div class=&quot;label&quot;&gt;Минут&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;time-box&quot;&gt;
+&lt;div id=&quot;seconds&quot; class=&quot;number&quot;&gt;0&lt;/div&gt;
+&lt;div class=&quot;label&quot;&gt;Секунд&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class=&quot;footer&quot;&gt;
+До нашего особенного дня осталось
+&lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;script&gt;
+
+const weddingDate = new Date(&quot;2027-02-03T15:00:00&quot;);
+
+function updateCountdown(){
+
+    const now = new Date();
+    const diff = weddingDate - now;
+
+    if(diff &lt;= 0){
+        document.querySelector(&quot;.countdown&quot;).innerHTML =
+        &quot;&lt;h2&gt;Сегодня наша свадьба! 💍&lt;/h2&gt;&quot;;
+        return;
+    }
+
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    const minutes = Math.floor((diff % (1000*60*60)) / (1000*60));
+    const seconds = Math.floor((diff % (1000*60)) / 1000);
+
+    document.getElementById(&quot;days&quot;).textContent = days;
+    document.getElementById(&quot;hours&quot;).textContent = hours;
+    document.getElementById(&quot;minutes&quot;).textContent = minutes;
+    document.getElementById(&quot;seconds&quot;).textContent = seconds;
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+</body>
+</html>
